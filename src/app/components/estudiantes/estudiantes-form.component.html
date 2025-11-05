@@ -1,0 +1,41 @@
+<div class="card">
+  <div class="card-body">
+    <h4 class="card-title">{{id ? 'Editar' : 'Nuevo'}} estudiante</h4>
+
+    <form (ngSubmit)="onSubmit()" #f="ngForm" novalidate class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label class="form-label">Nombres</label>
+        <input class="form-control" name="nombre" [(ngModel)]="model.nombre" required>
+        <div class="form-text text-danger" *ngIf="submitted && !model.nombre">El nombre es obligatorio</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Apellidos</label>
+        <input class="form-control" name="apellido" [(ngModel)]="model.apellido" required>
+        <div class="form-text text-danger" *ngIf="submitted && !model.apellido">El apellido es obligatorio</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Fecha de nacimiento</label>
+        <input class="form-control" type="date" name="fechaNacimiento" [(ngModel)]="model.fechaNacimiento" required>
+        <div class="form-text text-danger" *ngIf="submitted && !model.fechaNacimiento">La fecha es obligatoria</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Carrera</label>
+        <select class="form-select" [(ngModel)]="selectedCodigo" name="carrera" required>
+          <option [ngValue]="undefined">-- Seleccione --</option>
+          <option *ngFor="let c of carreras" [ngValue]="c.codigo">{{c.nombre}}</option>
+        </select>
+        <div class="form-text text-danger" *ngIf="submitted && !selectedCodigo">Debe seleccionar una carrera</div>
+      </div>
+
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-success" type="submit">Guardar</button>
+        <button class="btn btn-outline-secondary" type="button" (click)="goBack()">Cancelar</button>
+      </div>
+    </form>
+
+    <div *ngIf="msg" class="alert mt-3" [ngClass]="{'alert-danger': err, 'alert-success': !err}">{{msg}}</div>
+  </div>
+</div>
