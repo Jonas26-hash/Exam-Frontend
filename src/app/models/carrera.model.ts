@@ -1,4 +1,4 @@
 export interface Carrera {
-  codigo?: number;
+  codigo: number;
   nombre: string;
 }

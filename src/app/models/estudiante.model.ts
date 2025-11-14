@@ -1,7 +1,8 @@
 export interface Estudiante {
-  id?: number;
+  id: number;
   nombre: string;
   apellido: string;
-  fechaNacimiento: string;  // ISO: yyyy-mm-dd
-  carrera: { codigo: number; nombre?: string };
+  fechaNacimiento: string;
+  carreraCodigo: number;
+  carreraNombre: string;
 }

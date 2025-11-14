@@ -1,0 +1,91 @@
+<div class="container mt-4">
+  <h1 class="display-5 page-title mt-3 mb-4">Carreras</h1>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="row mb-3 align-items-center">
+        <div class="col-md-6">
+          <h4>Carreras</h4>
+        </div>
+        <div class="col-md-6 text-end">
+          <button class="btn btn-outline-secondary me-2" routerLink="/estudiantes">
+            Estudiantes
+          </button>
+          <button class="btn btn-primary ms-2" (click)="abrirModalNueva()">
+            Nuevo
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr class="text-center">
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="carreras.length === 0">
+              <td colspan="3" class="text-center text-muted">
+                No hay carreras disponibles
+              </td>
+            </tr>
+            <tr *ngFor="let carrera of carrerasFiltradas; let i = index">
+              <td class="text-center">{{ i + 1 }}</td>
+              <td class="text-center">{{ carrera.nombre }}</td>
+              <td class="text-center">
+                <button class="btn btn-warning btn-sm me-2" (click)="abrirModalEditar(carrera)">
+                  Editar
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="eliminarCarrera(carrera.codigo)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="carreraModal" tabindex="-1" aria-labelledby="carreraModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="carreraModalLabel">
+          {{ modoEdicion ? 'Editar carrera' : 'Nueva carrera' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="nombre"
+              [value]="carreraSeleccionada.nombre"
+              (input)="carreraSeleccionada.nombre = $any($event.target).value"
+              required>
+          </div>
+          <div class="mb-3" *ngIf="modoEdicion">
+            <label for="codigo" class="form-label">Código</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="codigo"
+              [value]="carreraSeleccionada.codigo"
+              readonly>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+        <button type="button" class="btn btn-primary" (click)="guardarCarrera()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>

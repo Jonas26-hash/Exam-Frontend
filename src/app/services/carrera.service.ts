@@ -1,31 +1,33 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Carrera } from '../models/carrera.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class CarreraService {
-  private http = inject(HttpClient);
+  private apiUrl = 'http://localhost:8080/api/carreras';
 
-  private url = 'http://localhost:8080/api/carreras';
+  constructor(private http: HttpClient) { }
 
-  list(): Observable<Carrera[]> {
-    return this.http.get<Carrera[]>(this.url);
+  getCarreras(): Observable<Carrera[]> {
+    return this.http.get<Carrera[]>(this.apiUrl);
   }
 
-  get(id: number): Observable<Carrera> {
-    return this.http.get<Carrera>(`${this.url}/${id}`);
+  getCarreraById(codigo: number): Observable<Carrera> {
+    return this.http.get<Carrera>(`${this.apiUrl}/${codigo}`);
   }
 
-  create(body: Partial<Carrera>): Observable<Carrera> {
-    return this.http.post<Carrera>(this.url, body);
+  createCarrera(carrera: Carrera): Observable<Carrera> {
+    return this.http.post<Carrera>(this.apiUrl, carrera);
   }
 
-  update(id: number, body: Partial<Carrera>): Observable<Carrera> {
-    return this.http.put<Carrera>(`${this.url}/${id}`, body);
+  updateCarrera(codigo: number, carrera: Carrera): Observable<Carrera> {
+    return this.http.put<Carrera>(`${this.apiUrl}/${codigo}`, carrera);
   }
 
-  remove(id: number) {
-    return this.http.delete<void>(`${this.url}/${id}`);
+  deleteCarrera(codigo: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${codigo}`);
   }
 }

@@ -1,30 +1,33 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Estudiante } from '../models/estudiante.model';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class EstudianteService {
-  private http = inject(HttpClient);
-  private url = 'http://localhost:8080/api/estudiantes';
+  private apiUrl = 'http://localhost:8080/api/estudiantes';
 
-  list(): Observable<Estudiante[]> {
-    return this.http.get<Estudiante[]>(this.url);
+  constructor(private http: HttpClient) { }
+
+  getEstudiantes(): Observable<Estudiante[]> {
+    return this.http.get<Estudiante[]>(this.apiUrl);
   }
 
-  get(id: number): Observable<Estudiante> {
-    return this.http.get<Estudiante>(`${this.url}/${id}`);
+  getEstudianteById(id: number): Observable<Estudiante> {
+    return this.http.get<Estudiante>(`${this.apiUrl}/${id}`);
   }
 
-  create(body: Partial<Estudiante>): Observable<Estudiante> {
-    return this.http.post<Estudiante>(this.url, body);
+  createEstudiante(estudiante: Estudiante): Observable<Estudiante> {
+    return this.http.post<Estudiante>(this.apiUrl, estudiante);
   }
 
-  update(id: number, body: Partial<Estudiante>): Observable<Estudiante> {
-    return this.http.put<Estudiante>(`${this.url}/${id}`, body);
+  updateEstudiante(id: number, estudiante: Estudiante): Observable<Estudiante> {
+    return this.http.put<Estudiante>(`${this.apiUrl}/${id}`, estudiante);
   }
 
-  remove(id: number) {
-    return this.http.delete<void>(`${this.url}/${id}`);
+  deleteEstudiante(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

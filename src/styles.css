@@ -1,6 +1,6 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
-body { background: #f8fafc; }
-.table td, .table th { vertical-align: middle; }
-.card { box-shadow: 0 1rem 1.5rem rgba(0,0,0,.05); border: none; }
+body { background:#f3f6f9; }
+.card { border: none; border-radius: .75rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.06); }
+.page-title { font-weight: 700; letter-spacing: .3px; }
